@@ -1,0 +1,52 @@
+<!-- Mihiraki app icon. Source for Resources/Artwork/AppIcon.png (see README). -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1024 1024" width="1024" height="1024">
+<defs><linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+  <stop offset="0" stop-color="#0a84ff"/><stop offset=".35" stop-color="#5b3cff"/>
+  <stop offset=".6" stop-color="#ff2d87"/><stop offset=".85" stop-color="#ff9f0a"/><stop offset="1" stop-color="#ffd60a"/></linearGradient>
+<linearGradient id="accentV" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#1fd2ff"/><stop offset=".3" stop-color="#2f7bff"/>
+  <stop offset=".55" stop-color="#ff3d8b"/><stop offset=".78" stop-color="#ff8a1f"/><stop offset="1" stop-color="#ffb52e"/></linearGradient><clipPath id="squircle"><rect x="100" y="100" width="824" height="824" rx="186"/></clipPath>
+<filter id="blur" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="26"/></filter>
+<filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+  <feDropShadow dx="0" dy="16" stdDeviation="20" flood-color="#14003c" flood-opacity=".35"/></filter>
+<filter id="lift" x="-30%" y="-30%" width="160%" height="160%">
+  <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#14003c" flood-opacity=".25"/></filter>
+<linearGradient id="paper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eef1f6"/></linearGradient>
+<linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity=".22"/></linearGradient>
+<linearGradient id="gutter" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a93a6" stop-opacity="0"/><stop offset=".5" stop-color="#8a93a6" stop-opacity=".45"/><stop offset="1" stop-color="#8a93a6" stop-opacity="0"/></linearGradient>
+<linearGradient id="base" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#1b1f3a"/><stop offset="1" stop-color="#05060d"/></linearGradient>
+<pattern id="tone" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+  <circle cx="11" cy="11" r="4.2" fill="#ffffff" opacity=".10"/></pattern>
+<radialGradient id="glow" cx=".82" cy=".16" r=".62"><stop offset="0" stop-color="#ff8a1f" stop-opacity=".7"/>
+  <stop offset=".45" stop-color="#ff3d8b" stop-opacity=".28"/><stop offset="1" stop-color="#ff3d8b" stop-opacity="0"/></radialGradient>
+<radialGradient id="glow2" cx=".16" cy=".86" r=".6"><stop offset="0" stop-color="#1fd2ff" stop-opacity=".6"/>
+  <stop offset=".5" stop-color="#2f7bff" stop-opacity=".2"/><stop offset="1" stop-color="#2f7bff" stop-opacity="0"/></radialGradient>
+<clipPath id="both"><rect x="250" y="280" width="524" height="490"/></clipPath></defs>
+<g clip-path="url(#squircle)"><g id="bg"><rect x="100" y="100" width="824" height="824" fill="url(#base)"/>
+<rect x="100" y="100" width="824" height="824" fill="url(#glow)"/>
+<rect x="100" y="100" width="824" height="824" fill="url(#glow2)"/>
+<rect x="100" y="100" width="824" height="824" fill="url(#tone)"/></g><g transform="translate(0 -28)"><defs><clipPath id="pageL"><path d="M512 318 C 450 290, 340 286, 250 304 L 250 742 C 340 724, 450 728, 512 756 Z"/></clipPath><clipPath id="pageR"><path d="M512 318 C 574 290, 684 286, 774 304 L 774 742 C 684 724, 574 728, 512 756 Z"/></clipPath></defs>
+<clipPath id="glassA"><path d="M266 300 H758 A44 44 0 0 1 802 344 V736 A44 44 0 0 1 758 780 H266 A44 44 0 0 1 222 736 V344 A44 44 0 0 1 266 300 Z"/></clipPath>
+<g filter="url(#shadow)"><path d="M266 300 H758 A44 44 0 0 1 802 344 V736 A44 44 0 0 1 758 780 H266 A44 44 0 0 1 222 736 V344 A44 44 0 0 1 266 300 Z" fill="#ffffff" fill-opacity=".01"/></g>
+<g clip-path="url(#glassA)"><use href="#bg" filter="url(#blur)" transform="translate(0 28)"/><path d="M266 300 H758 A44 44 0 0 1 802 344 V736 A44 44 0 0 1 758 780 H266 A44 44 0 0 1 222 736 V344 A44 44 0 0 1 266 300 Z" fill="url(#sheen)"/></g>
+<path d="M266 300 H758 A44 44 0 0 1 802 344 V736 A44 44 0 0 1 758 780 H266 A44 44 0 0 1 222 736 V344 A44 44 0 0 1 266 300 Z" fill="none" stroke="#ffffff" stroke-opacity=".7" stroke-width="4"/>
+<g filter="url(#lift)"><path d="M512 318 C 450 290, 340 286, 250 304 L 250 742 C 340 724, 450 728, 512 756 Z" fill="url(#paper)"/><path d="M512 318 C 574 290, 684 286, 774 304 L 774 742 C 684 724, 574 728, 512 756 Z" fill="url(#paper)"/></g>
+
+<g clip-path="url(#pageR)">
+ <rect x="540" y="322" width="214" height="150" rx="12" fill="url(#accentV)"/>
+ <rect x="540" y="486" width="98" height="120" rx="12" fill="#c9ced8"/>
+ <rect x="652" y="486" width="102" height="120" rx="12" fill="#dde1e8"/>
+ <rect x="540" y="620" width="214" height="104" rx="12" fill="#c9ced8"/>
+</g>
+<g clip-path="url(#pageL)">
+ <rect x="270" y="322" width="214" height="104" rx="12" fill="#c9ced8"/>
+ <rect x="270" y="440" width="214" height="120" rx="12" fill="#dde1e8"/>
+ <rect x="270" y="574" width="102" height="150" rx="12" fill="#c9ced8"/>
+ <rect x="386" y="574" width="98" height="150" rx="12" fill="#dde1e8"/>
+</g>
+<rect x="472" y="300" width="80" height="470" fill="url(#gutter)" clip-path="url(#both)"/>
+<path d="M512 318 V756" stroke="#9aa3b5" stroke-width="3" opacity=".6"/></g></g>
+<rect id="rim" x="102" y="102" width="820" height="820" rx="184" fill="none" stroke="url(#accent)" stroke-width="5" opacity=".9"/>
+
+</svg>
