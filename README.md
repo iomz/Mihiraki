@@ -55,3 +55,7 @@ After editing the SVG, re-render both PNGs (needs `rsvg-convert` from Homebrew's
 ```bash
 Scripts/render-icon.sh
 ```
+
+## License
+
+MIT License. See [LICENSE](LICENSE).
