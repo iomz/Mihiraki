@@ -1,5 +1,6 @@
 import AppKit
 import MihirakiCore
+import Sparkle
 import UniformTypeIdentifiers
 
 @MainActor
@@ -7,12 +8,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSMenu
     private var readers: [ReaderWindowController] = []
     private let recentMenu = NSMenu(title: "Open Recent")
     private var directionalItems: [(item: NSMenuItem, towardNext: Bool)] = []
+    // Sparkle owns update consent, persisted preferences and scheduling.
+    private let updaterController = SPUStandardUpdaterController(startingUpdater: false, updaterDelegate: nil, userDriverDelegate: nil)
 
     func applicationWillFinishLaunching(_ notification: Notification) {
         Preferences.registerDefaults()
         BookLoader.purgeTemporaryFiles()
         // The View menu has its own full screen item.
         UserDefaults.standard.set(false, forKey: "NSFullScreenMenuItemEverywhere")
+        updaterController.startUpdater()
         NSApp.mainMenu = buildMainMenu()
         updateArrowKeys()
         NotificationCenter.default.addObserver(forName: Preferences.didChange, object: nil, queue: .main) { [weak self] _ in
@@ -22,6 +26,36 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSMenu
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.activate()
+    }
+
+    /// Launch and signing smoke check for release scripts: builds the menus and starts
+    /// Sparkle without running the event loop, opening books or sending network requests.
+    func checkDistributionConfiguration() -> Bool {
+        updaterController.startUpdater()
+        NSApp.mainMenu = buildMainMenu()
+        let updater = updaterController.updater
+        let appMenu = NSApp.mainMenu?.items.first?.submenu
+        let information = AboutInformation()
+        print("Automatic checks: \(updater.automaticallyChecksForUpdates); interval: \(updater.updateCheckInterval); background downloads: \(updater.automaticallyDownloadsUpdates)")
+        let expectedInterval = UserDefaults.standard.object(forKey: "SUScheduledCheckInterval") as? Double ?? 86400
+        return updater.canCheckForUpdates
+            && updater.automaticallyChecksForUpdates == UserDefaults.standard.bool(forKey: "SUEnableAutomaticChecks")
+            && updater.updateCheckInterval == expectedInterval
+            && !updater.automaticallyDownloadsUpdates
+            && information.version == Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String
+            && information.build == Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String
+            && appMenu?.items.first?.action == #selector(showAbout(_:))
+            && appMenu?.items.first?.target === self
+            && appMenu?.items.contains { $0.action == #selector(SPUStandardUpdaterController.checkForUpdates(_:)) && $0.target === updaterController } == true
+            && appMenu?.items.contains { $0.action == #selector(toggleAutomaticChecks(_:)) && $0.target === self } == true
+    }
+
+    @objc private func showAbout(_ sender: Any?) {
+        NSApp.orderFrontStandardAboutPanel(options: AboutInformation().panelOptions)
+    }
+
+    @objc private func toggleAutomaticChecks(_ sender: Any?) {
+        updaterController.updater.automaticallyChecksForUpdates.toggle()
     }
 
     func applicationWillTerminate(_ notification: Notification) {
@@ -121,6 +155,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSMenu
     @objc private func toggleOpenInFullScreen(_ sender: Any?) { Preferences.openInFullScreen.toggle() }
 
     func validateMenuItem(_ menuItem: NSMenuItem) -> Bool {
+        if menuItem.action == #selector(toggleAutomaticChecks(_:)) {
+            menuItem.state = updaterController.updater.automaticallyChecksForUpdates ? .on : .off
+            return !updaterController.updater.sessionInProgress
+        }
         let checked: Bool? = switch menuItem.action {
         case #selector(setSinglePage(_:)): !Preferences.twoPage
         case #selector(setTwoPage(_:)): Preferences.twoPage
@@ -150,7 +188,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSMenu
         let appName = ProcessInfo.processInfo.processName
 
         main.addSubmenu("") { menu in
-            menu.addItem(withTitle: "About \(appName)", action: #selector(NSApplication.orderFrontStandardAboutPanel(_:)), keyEquivalent: "")
+            menu.addItem(withTitle: "About \(appName)", action: #selector(showAbout(_:)), keyEquivalent: "").target = self
+            menu.addItem(withTitle: "Check for Updates…", action: #selector(SPUStandardUpdaterController.checkForUpdates(_:)), keyEquivalent: "")
+                .target = updaterController
+            menu.addItem(withTitle: "Automatically Check for Updates", action: #selector(toggleAutomaticChecks(_:)), keyEquivalent: "")
+                .target = self
             menu.addItem(.separator())
             let services = NSMenu(title: "Services")
             menu.addItem(withTitle: "Services", action: nil, keyEquivalent: "").submenu = services

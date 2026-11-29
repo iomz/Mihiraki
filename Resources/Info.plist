@@ -30,6 +30,18 @@
 	<true/>
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
+	<key>SUFeedURL</key>
+	<string>https://iomz.github.io/Mihiraki/appcast.xml</string>
+	<key>SUPublicEDKey</key>
+	<string>gyNJq6lDsQ2eQe1toUg9wBRP6a+vYQm4Wgz1T72gKQg=</string>
+	<key>SUScheduledCheckInterval</key>
+	<real>86400</real>
+	<key>SUAutomaticallyUpdate</key>
+	<false/>
+	<key>SUAllowsAutomaticUpdates</key>
+	<false/>
+	<key>SUVerifyUpdateBeforeExtraction</key>
+	<true/>
 	<key>CFBundleDocumentTypes</key>
 	<array>
 		<dict>
