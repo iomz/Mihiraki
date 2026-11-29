@@ -1,0 +1,15 @@
+<?xml version="1.0" standalone="yes"?>
+<rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+    <channel>
+        <title>Mihiraki</title>
+        <item>
+            <title>0.1.0</title>
+            <pubDate>Sun, 29 Nov 2026 21:47:10 +0900</pubDate>
+            <sparkle:version>1</sparkle:version>
+            <sparkle:shortVersionString>0.1.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <enclosure url="https://github.com/iomz/Mihiraki/releases/download/v0.1.0/Mihiraki-0.1.0-arm64.dmg" length="4254128" type="application/octet-stream" sparkle:edSignature="xFZtgADw42xs4LXD9I/57EM6wqXuVp5Ja671puh5wlR7oo2kED/2Oh+BirI0jsNFvIhCtj1YGPA83H4rYwX6AQ=="/>
+        </item>
+    </channel>
+</rss>
